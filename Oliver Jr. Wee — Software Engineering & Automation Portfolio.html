@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oliver Jr. Wee | Associate Software Engineer &amp; Automation Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#090d16',
+              900: '#0f1624',
+              800: '#131c2e',
+              700: '#18233a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Ambient dark-tech grid and radial glows */
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 85% 28%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 8px rgba(16, 185, 129, 0.8); }
+      50% { box-shadow: 0 0 16px rgba(16, 185, 129, 0.3); }
+    }
+    .status-pulse {
+      animation: pulseGlow 2.4s infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sky-400 selection:text-slate-950 overflow-x-hidden">
+
+  <!-- Top Status Banner -->
+  <div class="bg-navy-900/90 border-b border-slate-800/80 py-2 px-4 text-center font-mono text-xs tracking-widest uppercase text-slate-400">
+    <span class="text-sky-400 font-semibold">OLIVER JR. WEE</span> — SOFTWARE ENGINEERING &amp; AUTOMATION PORTFOLIO
+  </div>
+
+  <!-- Glassmorphic Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-navy-950/80 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight group">
+        <span class="bg-gradient-to-br from-sky-400 to-indigo-400 text-slate-950 px-2.5 py-1 rounded-md font-mono font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+          OW
+        </span>
+        <span class="text-slate-100">Oliver Wee</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+        <a href="#home" class="nav-link hover:text-sky-400 transition-colors">Home</a>
+        <a href="#about" class="nav-link hover:text-sky-400 transition-colors">About Me</a>
+        <a href="#skills" class="nav-link hover:text-sky-400 transition-colors">Skills</a>
+        <a href="#work" class="nav-link hover:text-sky-400 transition-colors">Work</a>
+        <a href="#projects" class="nav-link hover:text-sky-400 transition-colors">Projects</a>
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-sky-400/10 border border-sky-400/40 text-sky-400 font-semibold hover:bg-sky-400 hover:text-slate-950 transition-all">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg bg-navy-800 border border-slate-700/80 text-slate-300 hover:text-sky-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#home" class="block py-1.5 text-slate-300 hover:text-sky-400">Home</a>
+      <a href="#about" class="block py-1.5 text-slate-300 hover:text-sky-400">About Me</a>
+      <a href="#skills" class="block py-1.5 text-slate-300 hover:text-sky-400">Skills</a>
+      <a href="#work" class="block py-1.5 text-slate-300 hover:text-sky-400">Work</a>
+      <a href="#projects" class="block py-1.5 text-slate-300 hover:text-sky-400">Projects</a>
+      <a href="#contact" class="inline-block mt-1 px-4 py-2 rounded-lg bg-sky-400 text-slate-950 font-semibold">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-xs sm:text-sm font-semibold mb-6">
+            <span>Associate Software Engineer | DevOps Support Consultant</span>
+            <span class="inline-block w-0.5 h-4 bg-sky-400 cursor-blink"></span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-4">
+            <span class="block text-lg sm:text-xl font-medium text-slate-400 mb-1.5 tracking-normal">Hello, I'm</span>
+            <span class="bg-gradient-to-r from-slate-50 via-slate-100 to-sky-400 bg-clip-text text-transparent">
+              Oliver Jr. Wee
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg font-semibold text-emerald-400 mb-4">
+            Best UI Design Awardee • Backend, Cloud &amp; Workflow Automation
+          </p>
+
+          <p class="text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed mb-8">
+            Flexible, systems-minded engineer building internal operations dashboards, workflow automations, and scalable backend &amp; database solutions | Philippines
+          </p>
+
+          <div class="flex flex-wrap gap-3.5">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-sm tracking-wide hover:bg-sky-300 hover:-translate-y-0.5 shadow-lg shadow-sky-400/20 transition-all">
+              EXPLORE PROJECTS →
+            </a>
+            <a href="#work" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-navy-800 border border-slate-700/80 text-slate-100 font-semibold text-sm hover:border-sky-400/60 hover:bg-navy-700 transition-all">
+              VIEW EXPERIENCE
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero ID Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-gradient-to-br from-navy-800 to-navy-950 border border-slate-700/70 rounded-2xl p-6 shadow-2xl relative">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 pb-3.5 mb-5 border-b border-slate-800">
+              <span>ID // OLVR-WEE-26</span>
+              <span class="inline-flex items-center gap-2 text-emerald-400 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+                AVAILABLE
+              </span>
+            </div>
+
+            <!-- Avatar Frame + Live Photo Preview Uploader -->
+            <div class="relative w-44 h-44 mx-auto mb-4">
+              <div class="w-full h-full rounded-full p-1 bg-gradient-to-tr from-sky-400 via-indigo-400 to-emerald-400 shadow-lg shadow-sky-500/10">
+                <div id="avatarContainer" class="w-full h-full rounded-full bg-slate-900 overflow-hidden flex items-center justify-center relative">
+                  <!-- Clean geometric monogram SVG avatar -->
+                  <svg id="defaultMonogram" viewBox="0 0 160 160" class="w-full h-full">
+                    <defs>
+                      <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0f172a" />
+                        <stop offset="100%" stop-color="#1e293b" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="160" height="160" fill="url(#avatarBg)" />
+                    <circle cx="80" cy="80" r="64" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <text x="80" y="92" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-weight="800" font-size="44">OW</text>
+                  </svg>
+                  <img id="uploadedPortrait" alt="Oliver Jr. Wee Portrait" class="hidden w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <!-- Interactive Photo Upload Button so user can test their headshot live -->
+              <label for="photoInput" title="Preview your own headshot photo" class="absolute bottom-1 right-1 px-2.5 py-1 rounded-full bg-navy-900/95 border border-sky-400/50 text-sky-400 hover:bg-sky-400 hover:text-slate-950 text-[11px] font-mono font-semibold cursor-pointer shadow-md transition-colors flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Photo
+              </label>
+              <input id="photoInput" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <div class="text-center font-mono text-xs font-bold tracking-widest text-sky-400 mb-4">
+              GLAD YOU'RE HERE 👋
+            </div>
+
+            <div class="text-center mb-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-500">CliftonStrengths Top 5</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/80 text-slate-300 font-mono text-xs">Restorative</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/80 text-slate-300 font-mono text-xs">Relator</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/80 text-slate-300 font-mono text-xs">Input</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/80 text-slate-300 font-mono text-xs">Discipline</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/80 text-slate-300 font-mono text-xs">Learner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME & EDUCATION SECTION -->
+    <section id="about" class="py-20 border-t border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+        <div class="font-mono text-xs uppercase tracking-[0.16em] text-sky-400 mb-2">01 // PROFILE &amp; BACKGROUND</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-9">About Me</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Bio & Education Card -->
+          <div class="lg:col-span-7 space-y-4 text-slate-400 text-base leading-relaxed">
+            <p>
+              I'm <strong class="text-slate-100">Oliver Jr. Jumawan Wee</strong>, a software engineer and technical consultant with expertise across backend development, developer operations support, enterprise cloud platforms, and programming mentorship.
+            </p>
+            <p>
+              Skilled in <strong class="text-slate-100">Python, SQL, REST APIs, Google Apps Script, and Oracle Cloud</strong>, I focus on turning fragmented manual workflows into unified, high-efficiency internal web applications. Whether optimizing relational database queries or engineering a team operations dashboard from scratch, I prioritize practical, scalable solutions and clear collaboration.
+            </p>
+
+            <!-- Education Card -->
+            <div class="mt-6 p-6 rounded-xl bg-navy-800 border border-slate-700/70 border-l-4 border-l-sky-400 shadow-lg">
+              <div class="font-mono text-xs font-bold uppercase tracking-wider text-sky-400 mb-1.5">
+                EDUCATION &amp; HONORS
+              </div>
+              <h3 class="text-lg font-bold text-slate-100">Jose Rizal Memorial State University</h3>
+              <div class="text-sm text-slate-400 font-mono mb-3">August 2019 – July 2023</div>
+              <p class="text-sm sm:text-base text-slate-300">
+                Awarded <span class="text-emerald-400 font-semibold">Best Design — User Interface Design</span> for developing the <strong class="text-slate-100">Lost and Found Management System</strong>, a centralized platform designed to track, report, and recover misplaced items efficiently.
+              </p>
+            </div>
+          </div>
+
+          <!-- Capstone Archive Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-gradient-to-br from-navy-800 to-navy-950 border border-sky-400/35 rounded-2xl p-6 shadow-xl">
+              <div class="flex items-center justify-between font-mono text-xs text-sky-400 mb-3">
+                <span>CAPSTONE // ARCHIVE</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 font-semibold">
+                  AWARD WINNER
+                </span>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-100 mb-3">Lost &amp; Found Management System</h3>
+
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 font-mono text-xs">
+                  Centralized Recovery
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 font-mono text-xs">
+                  Best UI Design
+                </span>
+              </div>
+
+              <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                A centralized web platform built to track and manage misplaced belongings—allowing users to submit lost item reports, log found items, and streamline item verification and recovery.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs font-medium">UI/UX Architecture</span>
+                <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs font-medium">Relational Database</span>
+                <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs font-medium">Item Tracking Workflow</span>
+                <span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs font-medium">Web Application</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-dashed border-slate-700/80">
+                <div class="p-3 rounded-lg bg-navy-950/70 border border-slate-800">
+                  <div class="font-mono text-[11px] font-bold text-slate-200 mb-0.5">UI AWARD</div>
+                  <div class="text-xs text-slate-400">Best User Interface Design</div>
+                </div>
+                <div class="p-3 rounded-lg bg-navy-950/70 border border-slate-800">
+                  <div class="font-mono text-[11px] font-bold text-slate-200 mb-0.5">CORE STRENGTHS</div>
+                  <div class="text-xs text-slate-400">Restorative • Relator • Learner</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS & TECH STACK SECTION -->
+    <section id="skills" class="py-20 border-t border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+        <div class="font-mono text-xs uppercase tracking-[0.16em] text-sky-400 mb-2">02 // CAPABILITIES</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-9">Skills &amp; Tech Stack</h2>
+
+        <!-- 4 Skill Domain Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <div class="p-6 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/50 hover:-translate-y-1 transition-all">
+            <h3 class="text-base font-bold text-slate-100 mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              Backend &amp; Automation
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Python &amp; Server-Side Logic</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Google Apps Script</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>REST API Integration</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>AI-Assisted Prototyping (Gemini)</li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-6 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/50 hover:-translate-y-1 transition-all">
+            <h3 class="text-base font-bold text-slate-100 mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Database &amp; Analytics
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>SQL &amp; Relational Databases</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Database Query Optimization</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Oracle Analytics Cloud (OAC)</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Automated Data Preparation &amp; ML</li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-6 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/50 hover:-translate-y-1 transition-all">
+            <h3 class="text-base font-bold text-slate-100 mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+              Enterprise Cloud &amp; Web
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Oracle HCM Cloud (Core HR)</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Oracle Data Platform &amp; AI Agent Studio</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>HTML5, CSS3 &amp; JavaScript</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Git, GitHub &amp; Google Workspace APIs</li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-6 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/50 hover:-translate-y-1 transition-all">
+            <h3 class="text-base font-bold text-slate-100 mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              Operations &amp; Leadership
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>DevOps &amp; Developer Support Triage</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Workflow &amp; Task Optimization</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Technical Mentoring &amp; Teaching</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">▹</span>Hardware &amp; Desk IT Support</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Certifications & Training Grid -->
+        <div class="mt-8">
+          <div class="font-mono text-xs uppercase tracking-widest text-slate-400 mb-3">
+            Certifications &amp; Enterprise Training
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div class="p-3.5 rounded-xl bg-navy-900 border border-slate-800 text-sm text-slate-300 flex items-center gap-2.5">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Oracle Analytics Cloud 2025 Professional</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-navy-900 border border-slate-800 text-sm text-slate-300 flex items-center gap-2.5">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Oracle Global Human Resources Cloud 2024 Implementation Professional</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-navy-900 border border-slate-800 text-sm text-slate-300 flex items-center gap-2.5">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Oracle Data Platform Foundation</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-navy-900 border border-slate-800 text-sm text-slate-300 flex items-center gap-2.5">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Oracle Fusion AI Agent Studio</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-navy-900 border border-slate-800 text-sm text-slate-300 flex items-center gap-2.5">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Accenture Technology Analyst School (ATAS)</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-navy-900 border border-slate-800 text-sm text-slate-300 flex items-center gap-2.5">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Technology Quotient Series (AI, Cloud, Agile &amp; DevOps, Security)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WORK EXPERIENCE SECTION -->
+    <section id="work" class="py-20 border-t border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+        <div class="font-mono text-xs uppercase tracking-[0.16em] text-sky-400 mb-2">03 // CAREER TIMELINE</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-9">Work Experience</h2>
+
+        <div class="space-y-6">
+          <!-- Role 1 -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/50 transition-colors">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-100">
+                  Associate Software Engineer | DevOps Support Consultant
+                </h3>
+                <div class="text-sky-400 font-semibold text-sm sm:text-base">
+                  Accenture, Inc. (Google Play Partnership)
+                </div>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-emerald-400">
+                April 2025 – Present
+              </span>
+            </div>
+
+            <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+              <li>
+                Manage end-to-end support for the Google Play Store product operations team, resolving technical feedback and complex developer cases via email, chat, and specialized triaging tools.
+              </li>
+              <li>
+                Proactively architected the <strong class="text-slate-100">"Scaled Dev GTM – Product Operations Dashboard,"</strong> a custom web application built from scratch using Google Apps Script to centralize team workflows.
+              </li>
+              <li>
+                Consolidated dozens of fragmented process documents into a unified "One-Stop-Shop" interface, integrating case tracking, project status, and team announcements into a single repository.
+              </li>
+              <li>
+                Utilized AI-assisted development (Gemini) to rapidly prototype and deploy automation tools, significantly reducing manual document retrieval time and improving overall team efficiency.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/50 transition-colors">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-100">
+                  Accounting IT Staff (Desk Support)
+                </h3>
+                <div class="text-sky-400 font-semibold text-sm sm:text-base">
+                  Pryce Gases, Inc.
+                </div>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-700/50 border border-slate-600/60 text-slate-300">
+                January 2024 – April 2024
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Ensured operational continuity across multiple sales centers by maintaining computer hardware, accounting systems, and peripherals, while delivering prompt, effective technical desk support to resolve clerk and operational concerns.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="py-20 border-t border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-9">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-[0.16em] text-sky-400 mb-2">04 // SELECTED BUILDS</div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Featured Projects</h2>
+          </div>
+          <span class="font-mono text-xs text-slate-400">Click any project card for architecture details</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <article data-project="gtm" class="project-card cursor-pointer group p-6 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/60 hover:-translate-y-1.5 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Internal Operations Tool</span>
+                <span class="font-mono text-xs text-slate-500 group-hover:text-sky-400 transition-colors">Inspect ↗</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-100 mb-2.5 group-hover:text-sky-400 transition-colors">
+                Scaled Dev GTM – Product Operations Dashboard
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                Architected a centralized "One-Stop-Shop" web application in Google Apps Script unifying case tracking, live project status, team announcements, and dozens of scattered SOPs into one repository.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">Google Apps Script</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">HTML/CSS/JS</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">Workflow Automation</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-project="lostfound" class="project-card cursor-pointer group p-6 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/60 hover:-translate-y-1.5 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Award-Winning Capstone</span>
+                <span class="font-mono text-xs text-slate-500 group-hover:text-sky-400 transition-colors">Inspect ↗</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-100 mb-2.5 group-hover:text-sky-400 transition-colors">
+                Lost and Found Management System
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                Centralized web platform designed to report lost belongings, catalog found items, and streamline recovery matching—awarded Best User Interface Design at JRMSU.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">UI/UX Design</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">SQL Database</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">Web System</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-project="oac" class="project-card cursor-pointer group p-6 rounded-2xl bg-navy-800 border border-slate-700/70 hover:border-sky-400/60 hover:-translate-y-1.5 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Data &amp; Cloud Analytics</span>
+                <span class="font-mono text-xs text-slate-500 group-hover:text-sky-400 transition-colors">Inspect ↗</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-100 mb-2.5 group-hover:text-sky-400 transition-colors">
+                End-to-End OAC &amp; HR Data Workflows
+              </h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                Built automated data preparation pipelines, interactive visualizations, and machine-learning-driven business insight dashboards across Oracle Analytics Cloud and Oracle HCM Core HR.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">Oracle Analytics Cloud</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">SQL Optimization</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">Oracle HCM</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="py-20 border-t border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+        <div class="max-w-3xl mx-auto rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 border border-sky-400/40 p-8 sm:p-11 text-center shadow-2xl">
+          <div class="font-mono text-xs uppercase tracking-[0.16em] text-sky-400 mb-2">05 // CONNECT</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">Get In Touch</h2>
+          <p class="text-slate-400 max-w-xl mx-auto mb-7 text-sm sm:text-base leading-relaxed">
+            Open to software engineering, backend &amp; database development, workflow automation, and technical support opportunities. Feel free to reach out directly.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-4 sm:gap-6 mb-7 font-mono text-xs sm:text-sm text-slate-300">
+            <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800">📧 weeoliver02@gmail.com</span>
+            <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800">📱 +63 993 450 5419</span>
+            <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800">📍 Santo Domingo, Cainta, Rizal / Philippines</span>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3.5">
+            <a href="mailto:weeoliver02@gmail.com" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-sm hover:bg-sky-300 transition-colors">
+              Send an Email →
+            </a>
+            <button type="button" id="copyEmailBtn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-navy-800 border border-slate-700 text-slate-100 font-semibold text-sm hover:border-sky-400 hover:bg-navy-700 transition-colors cursor-pointer">
+              Copy Email Address
+            </button>
+          </div>
+
+          <div id="copyToast" class="mt-4 min-h-[22px] font-mono text-xs sm:text-sm text-emerald-400"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 py-7 px-5 text-center text-xs sm:text-sm text-slate-500">
+    © 2026 Oliver Jr. Jumawan Wee. Built with HTML, CSS &amp; JavaScript.
+  </footer>
+
+  <!-- Interactive Project Detail Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-navy-800 border border-sky-400/40 rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative">
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-navy-900 border border-slate-700 text-slate-400 hover:text-sky-400 flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <div id="modalCategory" class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-1.5"></div>
+      <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-100 mb-3 pr-8"></h3>
+      <p id="modalSummary" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4"></p>
+      <div class="mb-5">
+        <div class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Key Highlights &amp; Impact</div>
+        <ul id="modalHighlights" class="list-disc pl-5 space-y-1.5 text-sm text-slate-300"></ul>
+      </div>
+      <div id="modalTags" class="flex flex-wrap gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Live Portrait Photo Preview (allows testing graduation photo directly in browser)
+    const photoInput = document.getElementById('photoInput');
+    const uploadedPortrait = document.getElementById('uploadedPortrait');
+    const defaultMonogram = document.getElementById('defaultMonogram');
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        uploadedPortrait.src = event.target.result;
+        uploadedPortrait.classList.remove('hidden');
+        defaultMonogram.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // One-click Copy Email with iFrame-safe fallback
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('copyToast');
+
+    copyBtn.addEventListener('click', () => {
+      const email = 'weeoliver02@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        toast.textContent = '✓ Copied weeoliver02@gmail.com to clipboard';
+      } catch (err) {
+        toast.textContent = 'Email: weeoliver02@gmail.com';
+      }
+      document.body.removeChild(tempInput);
+      setTimeout(() => {
+        toast.textContent = '';
+      }, 3200);
+    });
+
+    // Interactive Project Detail Modal Data
+    const projectDetails = {
+      gtm: {
+        category: 'Internal Operations Tool • Accenture (Google Play)',
+        title: 'Scaled Dev GTM – Product Operations Dashboard',
+        summary: 'A custom full-stack Google Apps Script web portal built from scratch to replace scattered spreadsheets, links, and SOP documents for Google Play product operations.',
+        highlights: [
+          'Consolidated dozens of fragmented process documents into a unified "One-Stop-Shop" dashboard.',
+          'Integrated live case tracking, project status visibility, and team announcements in a single interface.',
+          'Accelerated rapid prototyping and automation features using Gemini AI-assisted development.'
+        ],
+        tags: ['Google Apps Script', 'HTML5 / CSS3 / JS', 'Google Workspace APIs', 'Workflow Automation']
+      },
+      lostfound: {
+        category: 'Best UI Design Awardee • JRMSU Capstone',
+        title: 'Lost and Found Management System',
+        summary: 'A centralized web platform designed to streamline campus-wide reporting, cataloging, and verification of misplaced and recovered items.',
+        highlights: [
+          'Earned the Best User Interface Design award at Jose Rizal Memorial State University.',
+          'Structured relational database tables for item attributes, location logs, and claimant verification.',
+          'Intuitive submission flows for both lost item reports and found item postings.'
+        ],
+        tags: ['UI/UX Design', 'SQL & Relational DB', 'Web Application', 'System Architecture']
+      },
+      oac: {
+        category: 'Enterprise Cloud & Data Engineering',
+        title: 'End-to-End OAC & HR Data Workflows',
+        summary: 'Enterprise analytics and workforce data workflows built across Oracle Analytics Cloud (OAC) and Oracle HCM Core HR to turn raw records into actionable insights.',
+        highlights: [
+          'Designed automated data preparation pipelines and SQL query optimizations for reporting accuracy.',
+          'Integrated machine learning models and interactive visual dashboards for business decision-making.',
+          'Aligned employee lifecycle metrics across Core HR, Talent Management, and Payroll modules.'
+        ],
+        tags: ['Oracle Analytics Cloud', 'Oracle HCM Core HR', 'SQL Query Optimization', 'Data Preparation & ML']
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSummary = document.getElementById('modalSummary');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const modalTags = document.getElementById('modalTags');
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const key = card.getAttribute('data-project');
+        const data = projectDetails[key];
+        if (!data) return;
+
+        modalCategory.textContent = data.category;
+        modalTitle.textContent = data.title;
+        modalSummary.textContent = data.summary;
+        modalHighlights.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+        modalTags.innerHTML = data.tags.map(tag =>
+          `<span class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 text-xs">${tag}</span>`
+        ).join('');
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+  </script>
+</body>
+</html>
